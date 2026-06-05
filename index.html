@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Notebooks</title>
+<link rel="stylesheet" href="css/notebooks.css">
+</head>
+<body>
+<center>
+<h1>My Notebooks</h1>
+<div id="coverModal" class="modal">
+  <div class="modal-content">
+    <h3 style="color: black;">Select Notebook Cover</h3>
+    <input type="text" id="nbNameInput" placeholder="Notebook name">
+
+    <div class="cover-grid">
+      <img src="covers/floral.png" onclick="selectCover(this.src)">
+      <img src="covers/marble.png" onclick="selectCover(this.src)">
+      <img src="covers/pastel.png" onclick="selectCover(this.src)">
+      <img src="covers/dark.png" onclick="selectCover(this.src)">
+      <img src="covers/minimal.png" onclick="selectCover(this.src)">
+    </div>
+
+    <button onclick="createNotebook()">Create</button>
+    <button onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<p class="sub">Click a notebook to open · Everything saves offline</p>
+
+<div class="grid" id="notebookGrid">
+    <div class="add" onclick="addNotebook()">＋<br>Add Notebook</div>
+</div>
+</center>
+<script src="js/notebooks.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notebook Pages</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/pages.css">
+
+    <!-- jsPDF (for export PDF) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<!-- TOP TOOLBAR -->
+<div class="toolbar">
+    <strong id="nbName" style="text-align: left;font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; color: white;">Notebook</strong>
+    <button onclick="goBack()">← Back</button>
+
+    
+    <button  id="prevBtn" onclick="prevPage()">⬅ Prev</button>
+    <span class="page-indicator" id="pageInfo" style="color: aliceblue;"></span>
+<button  id="nextBtn" onclick="nextPage()">Next ➡</button>
+    <button onclick="addPage()" class="add-page ">+ Page</button>
+    <button onclick="deletePage()">Delete Page</button>
+
+</div>
+
+<!-- FORMAT TOOLBAR -->
+<div class="toolbar secondary">
+    <button onclick="format('bold')"><b>B</b></button>
+    <button onclick="format('italic')"><i>I</i></button>
+    <button onclick="format('underline')"><u>U</u></button>
+
+    <select onchange="setFontSize(this.value)">
+        <option value="">Size</option>
+        <option value="2">Small</option>
+        <option value="4">Medium</option>
+        <option value="6">Large</option>
+    </select>
+
+    <p style="color: beige;">Text:</p><input type="color" onchange="setColor(this.value)">
+
+    <select onchange="setFontFamily(this.value)">
+        <option value="">Font</option>
+        <option value="sans">Sans</option>
+        <option value="serif">Serif</option>
+        <option value="handwritten">Handwritten</option>
+    </select>
+
+    <div class="alignment-group" style="display: flex; gap: 8px; border-left: 1px solid #ddd; padding-left: 15px; margin-left: 5px;">
+    <button onclick="format('justifyLeft')" title="Align Left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 10H3M21 6H3M21 14H3M17 18H3"/></svg>
+    </button>
+    <button onclick="format('justifyCenter')" title="Align Center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10H6M21 6H3M21 14H3M18 18H6"/></svg>
+    </button>
+    <button onclick="format('justifyRight')" title="Align Right">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10H7M21 6H3M21 14H3M21 18H7"/></svg>
+    </button>
+</div>
+    <p style="color: beige;">Highlight:</p><input type="color" onchange="highlightColor(this.value)">
+
+   <div style="position: relative; display: inline-block;">
+    <button onclick="toggleEmojiPicker()">😊 Emoji</button>
+    <div id="emojiPicker" class="emoji-picker" style="display: none; position: absolute; top: 40px; left: 0; background: white; border: 1px solid #ddd; padding: 15px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 1000; width: 250px;">
+        <div id="emojiGrid" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; font-size: 24px;"></div>
+    </div>
+</div>
+<button onclick="addFloatingText()">➕ Textbox</button>
+
+    <button onclick="exportPDF()">PDF</button>
+</div>
+
+<div id="pageTemplateModal" class="modal">
+  <div class="modal-content">
+    <h3>Select Page Type</h3>
+    
+    <div class="template-grid">
+
+      <!-- Image Templates -->
+       <img src="page-templates/plain.png" onclick="addPageWithTemplate(this.src)">
+       <img src="page-templates/line.png" onclick="addPageWithTemplate(this.src)">
+      <img src="page-templates/dairy.png" onclick="addPageWithTemplate(this.src)">
+      <img src="page-templates/dotted.png" onclick="addPageWithTemplate(this.src)">
+      <img src="page-templates/floral.png" onclick="addPageWithTemplate(this.src)">
+      <img src="page-templates/vintage.png" onclick="addPageWithTemplate(this.src)">
+        <img src="page-templates/vintage1.png" onclick="addPageWithTemplate(this.src)">
+        <img src="page-templates/floral1.png" onclick="addPageWithTemplate(this.src)">   
+      <img src="page-templates/dark1.png" onclick="addPageWithTemplate(this.src)"> 
+      <img src="page-templates/dairy1.png" onclick="addPageWithTemplate(this.src)">
+
+    </div>
+
+    <button onclick="closePageModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page-container">
+
+    <!-- PAGE THUMBNAILS -->
+    <div class="thumbnails" id="thumbs"></div>
+
+    <!-- NOTEBOOK PAGE -->
+    <div class="page-wrapper">
+
+        <!-- BINDING -->
+        <div class="binding"></div>
+
+        <!-- RINGS -->
+        <div class="rings">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- EDITOR -->
+        <div id="editor" contenteditable="true" class="ruled"></div>
+
+    </div>
+</div>
+
+<script src="js/pages.js"></script>
+
+</body>
+</html>

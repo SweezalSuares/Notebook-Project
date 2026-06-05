@@ -1,0 +1,181 @@
+body {
+    background: linear-gradient(#3a1c0f, #7a3e12);
+    font-family: Segoe UI;
+    color: #fff;
+    text-align: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+}
+
+.sub {
+    opacity: 0.8;
+}
+
+.grid {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.card, .add {
+    width: 140px;
+    height: 190px;
+    border-radius: 12px;
+    padding: 10px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.card {
+    background: #a56a43;
+}
+
+.add {
+    border: 2px dashed #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    position: relative;
+}
+
+.delete-btn {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    background: rgb(218, 109, 8);
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: darkred;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    gap: 35px;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 320px;
+    text-align: center;
+    gap: 35px;
+}
+
+.modal-content input {
+    width: 90%;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+.cover-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.cover-grid img {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.cover-grid img.selected {
+    border: 3px solid #4d4ea5;
+}
+
+.card {
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.notebook-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 140px;
+}
+
+.nb-title {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    word-break: break-word;
+}
+
+/* Modal Button Container */
+.modal-content button {
+    padding: 10px 24px;
+    margin: 10px 5px;
+    border-radius: 6px;
+    font-family: 'Optima', 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Primary "Create" Button - Gold & Walnut */
+.modal-content button:first-of-type {
+    background: #d4af37; /* Metallic Gold */
+    color: #1e0f08; /* Dark Walnut text */
+    border: 1px solid #b8952e;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content button:first-of-type:hover {
+    background: #e5c158;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Secondary "Cancel" Button - Subtle & Elegant */
+.modal-content button:last-of-type {
+    background: transparent;
+    color: #4a2c1d;
+    border: 1px solid rgba(74, 44, 29, 0.3);
+}
+
+.modal-content button:last-of-type:hover {
+    background: rgba(74, 44, 29, 0.05);
+    border-color: #4a2c1d;
+    color: #1e0f08;
+}
+
+/* Active State for both */
+.modal-content button:active {
+    transform: translateY(0);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}

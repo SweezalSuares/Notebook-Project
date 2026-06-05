@@ -1,0 +1,253 @@
+body {
+    margin: 0;
+    background: #e6dccb;
+    font-family: "Segoe UI", sans-serif;
+    flex-direction: column;
+}
+
+/* Toolbar stays same */
+.toolbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, #3f0202, #640314, #9b0436);
+    padding: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.toolbar.secondary {
+    background: linear-gradient(135deg, #3f0204, #74062b);
+}
+
+
+/* Layout */
+.page-container {
+    display: flex;
+    height: calc(100vh - 50px);
+}
+
+/* Thumbnails */
+.thumbnails {
+    width: 120px;
+    background: #f4f1ea;
+    padding: 10px;
+    overflow-y: auto;
+    border-right: 1px solid #ddd;
+}
+
+/* Page wrapper */
+.page-wrapper {
+    position: relative;
+    margin: 30px auto;
+    background: #fffdf5;
+    border-radius: 12px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    display: flex;
+    height: 106%;
+}
+
+/* Left binding strip */
+.binding {
+    width: 100px;
+    background: linear-gradient(#441302, #3f1101);
+    border-radius: 12px 0 0 12px;
+    height: 98vh;
+}
+
+/* Ring holes */
+.rings {
+    position: absolute;
+    left: 16px;
+    top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.rings span {
+    width: 14px;
+    height: 14px;
+    background: #9bb7ff;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 4px #6c85d8;
+}
+
+/* Editor */
+#editor {
+    width: 700px;
+    min-height: 520px;
+    padding: 50px 40px;
+    outline: none;
+    font-size: 18px;
+    background: transparent;
+    border-radius: 0 12px 12px 0;
+}
+
+/* Ruled paper */
+.ruled {
+    background: repeating-linear-gradient(
+        #fffdf5,
+        #fffdf5 28px,
+        #e4dccb 29px
+    );
+}
+
+/* Plain paper */
+.plain {
+    background: #fffdf5;
+}
+
+/* Grid paper */
+.grid {
+    background-image:
+        linear-gradient(#e4dccb 1px, transparent 1px),
+        linear-gradient(90deg, #e4dccb 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+/* Fonts */
+.sans {
+    font-family: "Segoe UI", sans-serif;
+}
+
+.serif {
+    font-family: "Times New Roman", serif;
+}
+
+.handwritten {
+    font-family: "Comic Sans MS", cursive;
+}
+
+/* Page turn animation */
+.turn {
+    transform: translateX(-30px);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+/* Thumbnails */
+.thumb {
+    background: #fff;
+    padding: 6px;
+    font-size: 10px;
+    height: 100px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+button {
+   padding: 10px 18px; /* Larger hit area */
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.1);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background: #ffffff;
+    color: #333;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.toolbar button {
+    background: #7a3e12;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #ffd89b, #19547b);
+    color: white;
+}
+
+input[type="color"] {
+    width: 50px;
+    height: 40px;
+    border: none;
+    cursor: pointer;
+    border-radius: 100%;
+    padding: 0;
+}
+
+.emoji-picker {
+    display: none;
+    position: absolute;
+    top: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 10px;
+    width: 300px;
+    max-height: 200px;
+    overflow-y: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    z-index: 999;
+}
+
+.emoji-picker span {
+    font-size: 22px;
+    cursor: pointer;
+    padding: 5px;
+    display: inline-block;
+}
+
+.emoji-picker span:hover {
+    background: #eee;
+    border-radius: 6px;
+}
+
+select{
+    width: 60px;
+    height: 30px ;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px black;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 320px;
+    text-align: center;
+}
+
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.template-grid img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.template-grid button {
+    padding: 10px;
+}
+
